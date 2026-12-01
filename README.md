@@ -117,7 +117,9 @@ Administration screens (`admin` only):
 | Enumerations | Priorities, time-tracking activities and document categories |
 | Settings | Application-wide settings |
 
-A **Roadmap** screen is reached from inside a project rather than from the drawer.
+A **Roadmap** screen is reached from inside a project rather than from the drawer, and so is the
+issue **summary report**, which counts a project's open and closed issues by tracker, priority,
+category, version, author, assignee and subproject.
 
 ### Guided tours
 
@@ -170,7 +172,8 @@ These match the `db` service in `docker-compose-redmine-postgres.yml`. Change bo
 | `spring.mail.host` / `port` | `localhost` / `1025` |
 
 Notification emails go to Mailpit instead of being delivered. Read them at
-<http://localhost:8025>.
+<http://localhost:8025>. Without `spring.mail.host` the application still starts, with notifications
+disabled and a warning in the **Email notifications** tab of Settings.
 
 ## Services started by Compose
 
