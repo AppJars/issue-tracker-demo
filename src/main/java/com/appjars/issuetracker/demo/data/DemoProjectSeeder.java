@@ -160,14 +160,13 @@ class DemoProjectSeeder {
     ProjectDto main = createProject("Apollo Platform", DemoDataSeeder.MAIN_PROJECT_IDENTIFIER,
         "Customer-facing platform: accounts, billing and the reporting back office. "
             + "This is the project to look at first — it carries the full demo dataset.",
-        null, ProjectStatus.ACTIVE, data);
+        null, data);
     ProjectDto mobile = createProject("Apollo Mobile", SUB_PROJECT_IDENTIFIER,
         "Companion mobile application. A subproject, so it shows how the project tree and the "
             + "subproject search scope behave.",
-        main, ProjectStatus.ACTIVE, data);
+        main, data);
     ProjectDto legacy = createProject("Legacy Portal", LEGACY_PROJECT_IDENTIFIER,
-        "Retired self-service portal, kept read-only for reference.", null, ProjectStatus.CLOSED,
-        data);
+        "Retired self-service portal, kept read-only for reference.", null, data);
 
     seedMembers(main, mobile, legacy, data);
 
@@ -177,6 +176,9 @@ class DemoProjectSeeder {
     seedMainProjectIssues(main, data, versions, categories, today);
     seedMobileIssues(mobile, data, versions, categories, today);
     seedLegacyIssues(legacy, data, today);
+    // Saving a project always makes it active, so the retired one is closed once its content
+    // exists, as an administrator would close it from the project list.
+    projectService.updateStatus(legacy.getId(), ProjectStatus.CLOSED);
 
     seedSavedQueries(main, data, versions);
 
@@ -242,9 +244,9 @@ class DemoProjectSeeder {
   // ---------------------------------------------------------------- projects and members
 
   private ProjectDto createProject(String name, String identifier, String description,
-      ProjectDto parent, ProjectStatus status, DemoData data) {
+      ProjectDto parent, DemoData data) {
     ProjectDto project = ProjectDto.builder().name(name).identifier(identifier)
-        .description(description).homepage("").publicProject(true).parent(parent).status(status)
+        .description(description).homepage("").publicProject(true).parent(parent)
         .inheritMembers(false).enabledModules(EnumSet.copyOf(FULL_MODULES))
         .trackers(new HashSet<>(data.trackers.values())).build();
     project.setId(projectService.save(project, Map.of()));
