@@ -1,6 +1,6 @@
 # Issue Tracker AppJars - Demo
 
-A demo Spring Boot application showcasing the [Issue Tracker AppJar](https://github.com/AppJars/issue-tracker):
+A demo Spring Boot application showcasing the [Issue Tracker AppJar](https://docs.appjars.com/issue-tracker/overview/):
 a Redmine-style project and issue tracker for Vaadin, with projects, trackers, workflows, Gantt
 charts and time tracking.
 
