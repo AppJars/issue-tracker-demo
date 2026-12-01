@@ -145,7 +145,14 @@ blank does not fall back to the default — it overrides it with an empty string
 | `appjars.issuetracker.url.base` | `http://localhost:8080/` | Absolute base URL used to build the links inside notification emails |
 | `appjars.issuetracker.url.views.issue` | `it/issues/:id` | Issue route the emails link to; `:id` is replaced with the issue id |
 | `appjars.issuetracker.url.views.users-profile` | `it/users/:id` | User route the emails link to |
-| `appjars.issuetracker.url.views.settings` | `it/settings` | Settings route the emails link to |
+| `appjars.aisupport.config.listenToUserCreatedEvent` | `true` | Create the Issue Tracker user when User Manager creates one |
+| `appjars.aisupport.config.listenToUserUpdatedEvent` | `true` | Update the Issue Tracker user when User Manager updates it |
+| `appjars.aisupport.config.listenToUserDeletedEvent` | `true` | Lock the Issue Tracker user when User Manager deletes it |
+| `appjars.aisupport.config.listenToProfileUpdatedEvent` | `true` | Copy name and email changes made in User Profile. These four flags only matter when those AppJars are present, despite the `aisupport` prefix |
+
+The routes of the views are assembled from one segment per `appjars.issuetracker.url.views.*` key.
+The demo keeps the defaults; the
+[developer guide](https://docs.appjars.com/issue-tracker/developer-guide/) lists every segment.
 
 ### Database
 
