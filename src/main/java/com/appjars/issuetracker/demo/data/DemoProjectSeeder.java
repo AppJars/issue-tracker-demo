@@ -250,6 +250,14 @@ class DemoProjectSeeder {
         .inheritMembers(false).enabledModules(EnumSet.copyOf(FULL_MODULES))
         .trackers(new HashSet<>(data.trackers.values())).build();
     project.setId(projectService.save(project, Map.of()));
+    if (parent != null) {
+      // Saving a subproject widens its parent's nested-set bounds in the database only. The parent
+      // is updated again later, and writing its old bounds back would leave the subproject outside
+      // it, and its issues out of the parent's lists.
+      ProjectDto saved = projectService.findById(parent.getId()).orElseThrow();
+      parent.setLeft(saved.getLeft());
+      parent.setRight(saved.getRight());
+    }
     return project;
   }
 
