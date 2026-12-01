@@ -56,7 +56,7 @@ public class HomeView extends VerticalLayout implements HasDynamicTitle {
 
   private static final String APPJARS_SITE_URL = "https://www.appjars.com";
   private static final String GITHUB_ORG_URL = "https://github.com/AppJars";
-  private static final String GITHUB_REPO_URL = "https://github.com/AppJars/issue-tracker";
+  private static final String DOCS_URL = "https://docs.appjars.com/issue-tracker/overview/";
 
   private final UserSessionUtils userSessionUtils;
 
@@ -174,9 +174,9 @@ public class HomeView extends VerticalLayout implements HasDynamicTitle {
   private Component createLinksSection() {
     Anchor github = new Anchor(GITHUB_ORG_URL, t("links.github"));
     github.setTarget("_blank");
-    Anchor readme = new Anchor(GITHUB_REPO_URL, t("links.readme"));
-    readme.setTarget("_blank");
-    Div links = new Div(github, readme);
+    Anchor docs = new Anchor(DOCS_URL, t("links.readme"));
+    docs.setTarget("_blank");
+    Div links = new Div(github, docs);
     links.addClassName("home-links");
     return section("home-links", t("links.title"), links);
   }
